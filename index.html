@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meesho Profit Audit Pro | Designed by Ansh Sir</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{--ink:#19123d;--muted:#77718e;--purple:#6d20df;--pink:#ef159c;--line:#e8defb;--bg:#f7f2ff;--card:#fff;--green:#079b67;--red:#d83b58;--shadow:0 12px 35px #5d2db21a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f8f4ff,#f3f8ff);font:14px Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}.sidebar{background:#fff;border-right:1px solid var(--line);padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,#fff,#f7eaff);margin-bottom:20px}.logo{width:55px;height:55px;border-radius:16px;background:linear-gradient(135deg,#5c20dd,#f21a9e);color:#fff;display:grid;place-items:center;font-size:27px;box-shadow:0 8px 20px #8b32d544}.brand b{font-size:17px;display:block}.by{font-size:11px;color:#9a5a09;font-weight:800;margin-top:5px}.nav{display:grid;gap:6px;margin-bottom:20px}.nav button{background:transparent;color:var(--ink);text-align:left;border:0;padding:12px;border-radius:12px;font-weight:650}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#6421df,#d11bc5);color:#fff}.sidecard{border:1px solid var(--line);border-radius:17px;padding:15px;margin:13px 0;background:#fff;box-shadow:0 5px 20px #28165b08}.sidehead{font-size:12px;letter-spacing:1.1px;color:#6c27c8;font-weight:850;margin-bottom:10px}.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0ebf8;color:#6e6880}.kv:last-child{border:0}.kv b{color:var(--ink)}
+main{padding:22px;min-width:0}.hero{min-height:200px;border-radius:25px;padding:24px 28px;color:#fff;background:radial-gradient(circle at 78% 15%,#b94bff66,transparent 25%),linear-gradient(115deg,#170b42,#381078 52%,#7d0c9c);box-shadow:0 15px 34px #4b167e30;position:relative;overflow:hidden;margin-bottom:18px}.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff1f;border-radius:50%;right:13%;top:-175px;box-shadow:0 0 0 28px #ffffff08,0 0 0 60px #ffffff06}.hero h1{font-size:clamp(27px,3vw,42px);margin:14px 0 8px;letter-spacing:-1.4px}.hero h1 span{color:#ffcf43}.hero p{max-width:670px;color:#e8dff8;line-height:1.5;margin:0 0 16px}.credit{display:inline-block;background:#6b3b22;border:1px solid #ffc85d;border-radius:20px;padding:6px 13px;color:#ffe48c;font-weight:800;font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #ffffff50;border-radius:12px;padding:10px 15px;background:#ffffff18;color:white;font-weight:750;cursor:pointer}.btn.primary{background:linear-gradient(90deg,#9a19ed,#ee149a);border-color:#ffffff70}.btn.green{background:linear-gradient(90deg,#078c4c,#16bd75)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.topgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.9fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);min-width:0}.upload{min-height:390px;border:2px dashed #a96af0;border-radius:20px;background:radial-gradient(circle at 50% 35%,#f4dfff,#fff 58%,#f5eaff);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}.uploadinner{max-width:520px}.cloud{font-size:65px;margin-bottom:8px;filter:drop-shadow(0 7px 9px #8b39c533)}.upload h2{font-size:25px;margin:8px 0;color:#2b145e}.upload h2 span{background:linear-gradient(90deg,#ffb5d7,#ffe3a1);padding:2px 8px;border-radius:9px;color:#bd165c}.upload p{color:#675d7c;line-height:1.5}.filepick{display:inline-block;margin:12px 0 7px;background:linear-gradient(100deg,#7418e9,#ed1199);padding:15px 26px;border-radius:16px;color:white;font-weight:850;font-size:16px;box-shadow:0 9px 22px #a12cce44;cursor:pointer}.filepick{position:relative;overflow:hidden;isolation:isolate}.filepick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;display:block;cursor:pointer;font-size:100px;z-index:2}.dropnote{color:#766b8e;font-weight:700}.filelist{margin-top:12px;font-size:12px;color:#62577a;max-height:65px;overflow:auto}.sectiontitle{font-size:19px;margin:0 0 15px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:#69647a;font-size:11px;font-weight:850;margin:0 0 6px;text-transform:uppercase}.field input,.field select,.costtable input{width:100%;border:1px solid #e3d9f4;border-radius:11px;padding:11px;background:#fff;color:var(--ink);outline:none}.field input:focus,.costtable input:focus{border-color:#9c4dea;box-shadow:0 0 0 3px #9c4dea18}.hint{background:#f4edff;border:1px solid #e4cafa;border-radius:13px;padding:12px;color:#6c5d82;font-size:12px;line-height:1.5;margin-top:13px}.featurebar{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:17px 0}.feature{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 8px;text-align:center;font-weight:750;color:#4c277f;box-shadow:0 4px 15px #52218b0a}.feature i{display:block;font-size:23px;margin-bottom:5px;font-style:normal}
+.results{display:none}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.metric{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.metric small{color:var(--muted);display:block;margin-bottom:8px}.metric strong{font-size:22px}.good{color:var(--green)}.bad{color:var(--red)}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}th,td{padding:11px 10px;border-bottom:1px solid #eee8f7;text-align:left;font-size:12px}th{background:#f7f1ff;color:#5d4b7a;position:sticky;top:0}.costtable input{min-width:100px;padding:8px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#f0e6ff;color:#6b28b8;font-weight:750;font-size:11px}.chartbox{height:300px;position:relative}.status{font-size:12px;color:var(--muted);margin-top:10px}.foot{font-size:11px;color:#8b849a;margin:20px 3px}.mobilemenu{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:230px 1fr}.topgrid{grid-template-columns:1fr}.upload{min-height:320px}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.layout{display:block}.sidebar{position:relative;height:auto;padding:12px}.brand{margin:0}.nav,.sidecard{display:none}main{padding:12px}.hero{padding:18px}.fields{grid-template-columns:1fr 1fr}.featurebar{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.upload{min-height:300px}.card{padding:15px}}
+@media print{.sidebar,.actions,.upload,.featurebar,.no-print{display:none!important}.layout{display:block}main{padding:0}.hero{box-shadow:none}.card{box-shadow:none;break-inside:avoid}}
+
+/* Mobile-first responsive improvements */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;min-width:320px}
+img,canvas{max-width:100%}
+button,.filepick{touch-action:manipulation;min-height:42px}
+.sidebar{z-index:5}
+@media(max-width:700px){
+  .layout{display:block;width:100%;min-height:100vh}
+  .sidebar{position:sticky;top:0;height:auto;max-height:none;padding:9px 10px;background:#fff;border-right:0;border-bottom:1px solid var(--line);box-shadow:0 4px 15px #24104b12}
+  .brand{padding:7px 9px;margin:0 0 8px;border-radius:13px}
+  .logo{width:39px;height:39px;font-size:20px;border-radius:12px}
+  .brand b{font-size:14px;line-height:1.1}
+  .by{font-size:9px;margin-top:2px}
+  .nav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;margin:0;padding:0 0 3px;scrollbar-width:thin}
+  .nav button{flex:0 0 auto;padding:9px 11px;font-size:12px;border:1px solid var(--line);background:#faf7ff;border-radius:10px}
+  .sidecard{display:none}
+  main{padding:10px;width:100%;min-width:0}
+  .hero{padding:17px 15px;border-radius:18px;min-height:0;margin-bottom:12px}
+  .hero h1{font-size:clamp(25px,7vw,34px);line-height:1.12;letter-spacing:-.8px;margin:12px 0 8px}
+  .hero p{font-size:13px;line-height:1.5}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .actions .btn{width:100%;padding:11px 8px;font-size:12px}
+  .topgrid,.two{grid-template-columns:minmax(0,1fr);gap:11px}
+  .card{padding:13px;border-radius:17px;min-width:0}
+  .upload{min-height:0;padding:20px 12px}
+  .uploadinner{width:100%;max-width:100%}
+  .cloud{font-size:48px}
+  .upload h2{font-size:20px;line-height:1.3}
+  .upload p{font-size:12px}
+  .filepick{display:block;width:100%;max-width:290px;margin:12px auto 8px;padding:13px 10px;font-size:14px}
+  .dropnote{font-size:11px}
+  .fields{grid-template-columns:minmax(0,1fr);gap:10px}
+  .field input,.field select,.costtable input{font-size:16px;min-height:43px}
+  .sectiontitle{font-size:17px;margin-bottom:12px}
+  .hint{font-size:11px;padding:10px}
+  .featurebar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+  .feature{padding:11px 6px;font-size:12px}
+  .feature i{font-size:20px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .metric{padding:11px;border-radius:13px;min-width:0}
+  .metric small{font-size:10px;line-height:1.3}
+  .metric strong{font-size:clamp(16px,4.8vw,21px);overflow-wrap:anywhere}
+  .scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+  table{min-width:720px}
+  th,td{padding:10px 8px;font-size:11px;white-space:nowrap}
+  .costtable input{min-width:95px}
+  .chartbox{height:240px;max-width:100%;overflow:hidden}
+  .results{min-width:0}
+  #results .card{margin-bottom:10px}
+  .foot{font-size:10px;line-height:1.5}
+}
+@media(max-width:380px){
+  main{padding:8px}
+  .hero{padding:14px 12px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric strong{font-size:16px}
+  .actions{grid-template-columns:1fr 1fr}
+  .nav button{font-size:11px;padding:8px 9px}
+}
+@media(hover:none){.nav button:hover{background:transparent;color:var(--ink)}.nav button.active{background:linear-gradient(90deg,#6421df,#d11bc5);color:#fff}}
+
+</style></head><body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">📈</div><div><b>Meesho Profit<br>Audit Pro</b><div class="by">👑 DESIGNED BY ANSH SIR</div></div></div>
+ <nav class="nav"><button class="active" onclick="go('top')">⌂ &nbsp; Dashboard</button><button onclick="go('upload')">⇧ &nbsp; Upload & Analyze</button><button onclick="go('reports')">▥ &nbsp; Reports & Charts</button><button onclick="go('settings')">⚙ &nbsp; Settings</button><button onclick="help()">ⓘ &nbsp; Help / Guide</button></nav>
+ <div class="sidecard"><div class="sidehead">▮ LIVE SNAPSHOT</div><div class="kv"><span>Payment Files</span><b id="sideFiles">Not loaded</b></div><div class="kv"><span>Accounts</span><b id="sideAccounts">0</b></div><div class="kv"><span>SKUs</span><b id="sideSkus">0</b></div><div class="kv"><span>Final Profit</span><b id="sideProfit">₹0</b></div><div class="kv"><span>Profit / Delivered</span><b id="sidePer">₹0</b></div></div>
+ <div class="sidecard"><div class="sidehead">▮ BUSINESS RULES</div><div class="kv"><span>RTO Cost</span><b id="sideRto">₹10</b></div><div class="kv"><span>Return Cost</span><b id="sideReturn">₹180</b></div><div class="kv"><span>Ads GST</span><b>Included</b></div><div class="kv"><span>Storage</span><b>Browser</b></div></div>
+ <div class="sidecard"><div class="sidehead">▮ QUICK TIPS</div><div class="status">Ads payment file se direct minus hota hai. Product cost SKU-wise add karein. Multiple accounts ke results combined aur alag dono dekhein.</div></div>
+</aside>
+<main id="top">
+ <section class="hero"><span class="credit">👑 Designed by Ansh Sir</span><h1>Meesho Profit <span>Audit Pro</span></h1><p>Upload your Meesho payment files, add product cost, and get product-wise profit, loss & business reports in seconds.</p><div class="actions"><button class="btn" id="themeBtn">☀ Theme</button><button class="btn" id="resetBtn">⟳ Reset Data</button><button class="btn" id="pdfBtn">▣ PDF</button><button class="btn green" id="excelBtn">↓ Export Excel</button></div></section>
+ <section class="topgrid" id="upload">
+  <div class="card upload"><div class="uploadinner"><div class="cloud">☁️</div><h2>Upload <span>Meesho Payment Files</span></h2><p>Select payment files (.xlsx, .xls, .csv) here.<br>You can upload multiple account files at once.</p><label class="filepick">⇧ &nbsp; Choose Payment Files<input id="files" type="file" multiple accept=".xlsx,.xls,.csv"></label><div class="dropnote">or Drag & Drop Files Here</div><div id="fileList" class="filelist">No files selected yet</div><div id="loadStatus" class="status"></div></div></div>
+  <div class="card" id="settings"><h2 class="sectiontitle">⚙ Business Settings</h2><div class="fields">
+   <div class="field"><label>Shipping Cost / Delivered Unit ₹</label><input id="shippingCost" type="number" value="0" min="0" step=".01"></div>
+   <div class="field"><label>RTO Cost / Unit ₹</label><input id="rtoCost" type="number" value="10" min="0" step=".01"></div>
+   <div class="field"><label>Customer Return Cost / Unit ₹</label><input id="returnCost" type="number" value="0" min="0" step=".01" disabled></div>
+   <div class="field"><label>Packing + Labour / Delivered ₹</label><input id="packing" type="number" value="0" min="0" step=".01"></div>
+   <div class="field"><label>Other Fixed Cost ₹</label><input id="fixed" type="number" value="5" min="0" step=".01"></div>
+   <div class="field"><label>Low Margin Alert %</label><input id="lowMargin" type="number" value="10" min="0" step=".1"></div>
+   <div class="field"><label>Target Profit / Delivered ₹</label><input id="target" type="number" value="10" min="0" step=".01"></div>
+   <div class="field"><label>Ads Allocation Method</label><select id="adsMethod"><option value="units">Delivered Units</option><option value="settlement">Settlement Share</option><option value="equal">Equal by SKU</option></select></div>
+   <div class="field"><label>Sort By</label><select id="sortBy"><option value="profit">Lowest Profit First</option><option value="high">Highest Profit First</option><option value="qty">Highest Quantity First</option><option value="name">Product Name</option></select></div>
+  </div><div class="hint">Delivered order par shipping cost aur RTO order par RTO cost minus hogi. Customer return cost minus nahi hogi. Multiple accounts me final combined report me fixed cost ek baar apply hoga. Ads allocation selected method ke hisaab se hoga.</div></div>
+ </section>
+ <div class="featurebar"><div class="feature">▱<br>Multi File Upload</div><div class="feature">▦<br>Auto Calculation</div><div class="feature">▥<br>Product-wise Profit</div><div class="feature">◔<br>Charts & Analytics</div><div class="feature">⇩<br>Excel / PDF Export</div></div>
+ <section id="results" class="results">
+  <div class="card"><h2 class="sectiontitle">📦 Product Cost Master</h2>
+   <p class="status">Cost add karne ke liye Excel/CSV upload karein ya neeche table me manually cost bharein.</p>
+   <div class="actions no-print" style="margin:12px 0 14px">
+    <label class="filepick" style="margin:0;font-size:13px;padding:11px 16px">📤 Upload Cost Excel / CSV<input id="costFile" type="file" accept=".xlsx,.xls,.csv"></label>
+    <button class="btn primary" type="button" id="manualCostBtn" style="background:linear-gradient(90deg,#7418e9,#ed1199)">✍ Manual Cost Entry</button>
+    <span id="costUploadStatus" class="status"></span>
+   </div>
+   <div class="scroll"><table class="costtable"><thead><tr><th>SKU</th><th>Product Name</th><th>Cost / Unit ₹</th><th>Delivered</th><th>RTO</th><th>Return</th></tr></thead><tbody id="costBody"></tbody></table></div><button class="btn primary no-print" id="recalc" style="margin-top:14px">↻ Recalculate Profit</button></div>
+  <div class="metrics" style="margin-top:16px"><div class="metric"><small>Final Settlement</small><strong id="mSettlement">₹0</strong></div><div class="metric"><small>Product + Operating Cost</small><strong id="mCost">₹0</strong></div><div class="metric"><small>Ads Cost (incl. GST)</small><strong id="mAds">₹0</strong></div><div class="metric"><small>Estimated Net Profit</small><strong id="mProfit">₹0</strong></div></div>
+  <div class="two" id="reports"><div class="card"><h2 class="sectiontitle">📊 Product-wise Net Profit</h2><div class="chartbox"><canvas id="profitChart"></canvas></div></div><div class="card"><h2 class="sectiontitle">📈 Order Status Overview</h2><div class="chartbox"><canvas id="statusChart"></canvas></div></div></div>
+  <div class="card" style="margin-top:16px"><h2 class="sectiontitle">Product-wise Profit & Loss Report</h2><div class="scroll"><table><thead><tr><th>SKU / Product</th><th>Delivered</th><th>RTO</th><th>Return</th><th>Sales Settlement ₹</th><th>Product Cost ₹</th><th>Other Cost ₹</th><th>Ads ₹</th><th>Net Profit ₹</th><th>Margin %</th></tr></thead><tbody id="reportBody"></tbody></table></div><p id="calcNote" class="status"></p></div>
+  <div class="card" style="margin-top:16px"><h2 class="sectiontitle">Account-wise Summary</h2><div class="scroll"><table><thead><tr><th>Account / File</th><th>SKUs</th><th>Delivered</th><th>Settlement ₹</th><th>Ads ₹</th></tr></thead><tbody id="accountBody"></tbody></table></div></div>
+ </section>
+ <p class="foot">Runs locally in your browser. Your payment files are not uploaded to a server. Verify cost inputs and report totals before using them for tax/accounting decisions.</p>
+</main></div>
+<script>
+const $=id=>document.getElementById(id), money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}), nval=v=>{if(typeof v==='number')return v;return Number(String(v??'').replace(/[₹,\s]/g,''))||0}, norm=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+let accounts=[],products=[],charts={};
+let savedCosts={};try{savedCosts=JSON.parse(localStorage.getItem('mpa_costs')||'{}')||{}}catch(e){savedCosts={}}
+function findHeader(rows,need){for(let i=0;i<Math.min(rows.length,15);i++){const r=rows[i].map(norm);if(need.every(x=>r.includes(norm(x))))return i}return -1}
+function rowsFromSheet(ws,kind){
+ const a=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true});
+ if(kind==='orders'){let h=findHeader(a,['Sub Order No','Supplier SKU','Live Order Status','Final Settlement Amount']);if(h<0)throw Error('Order Payments header row detect nahi hua.');const heads=a[h].map(x=>String(x??'').trim());return a.slice(h+1).filter(r=>r[0]!==null&&r[0]!==undefined).map(r=>Object.fromEntries(heads.map((k,i)=>[k,r[i]])))}
+ let h=findHeader(a,['Total Ads Cost']);if(h<0)return 0;const idx=a[h].findIndex(x=>norm(x)==='total ads cost');return a.slice(h+1).reduce((s,r)=>s+Math.abs(nval(r[idx])),0)
+}
+function val(o,...names){const keys=Object.keys(o);for(const name of names){const k=keys.find(x=>norm(x)===norm(name));if(k)return o[k]}return null}
+function parseCsv(text){const wb=XLSX.read(text,{type:'string'});return wb}
+async function readFile(file){
+ if(typeof XLSX==='undefined')throw Error('Excel reader load nahi hua. Internet on karke page Chrome me dobara kholein.');
+ const buf=await file.arrayBuffer(),wb=XLSX.read(buf,{type:'array'});let os=wb.SheetNames.find(s=>norm(s).includes('order payments'));if(!os)throw Error('Sheet "Order Payments" nahi mili.');
+ const orderRows=rowsFromSheet(wb.Sheets[os],'orders');const adsSheet=wb.SheetNames.find(s=>norm(s).includes('ads cost'));const ads=adsSheet?rowsFromSheet(wb.Sheets[adsSheet],'ads'):0;
+ const map=new Map();let delivered=0;
+ for(const o of orderRows){const sku=String(val(o,'Supplier SKU')||val(o,'Product Name')||'').trim();if(!sku)continue;let p=map.get(sku);if(!p){p={sku,name:String(val(o,'Product Name')||sku),orders:[],delivered:0,rto:0,returns:0,settlement:0};map.set(sku,p)}
+ p.orders.push(o);const st=norm(val(o,'Live Order Status'));const qty=Math.max(0,nval(val(o,'Quantity'))||1);
+ if(st==='delivered'){p.delivered+=qty;delivered+=qty}else if(st==='rto')p.rto+=qty;else if(st.includes('return'))p.returns+=qty;
+ p.settlement+=nval(val(o,'Final Settlement Amount'));
+ }
+ return {name:file.name,products:[...map.values()],ads,delivered}
+}
+async function loadFiles(files){
+ $('loadStatus').textContent='Files read ho rahi hain…';accounts=[];for(const f of files){try{if(!/\.(xlsx|xls|csv)$/i.test(f.name))throw Error('Only Excel/CSV files supported');accounts.push(await readFile(f))}catch(e){$('loadStatus').textContent=`${f.name}: ${e.message}`;}}
+ if(!accounts.length){$('loadStatus').textContent='Valid Meesho payment file nahi mili.';return}
+ const m=new Map();for(const a of accounts)for(const p of a.products){let q=m.get(p.sku);if(!q){q={sku:p.sku,name:p.name,delivered:0,rto:0,returns:0,settlement:0,ads:0,accountNames:[]};m.set(p.sku,q)}q.delivered+=p.delivered;q.rto+=p.rto;q.returns+=p.returns;q.settlement+=p.settlement;q.accountNames.push(a.name)}
+ products=[...m.values()];products.forEach(p=>{p.cost=Number(savedCosts[p.sku]??0)});
+ $('fileList').textContent=accounts.map(a=>a.name).join(' • ');$('loadStatus').textContent=`${accounts.length} file(s) loaded • ${products.length} unique SKU found`;$('sideFiles').textContent=accounts.length+' loaded';$('sideAccounts').textContent=accounts.length;$('sideSkus').textContent=products.length;
+ $('results').style.display='block';renderCostTable();calculate();$('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderCostTable(){const body=$('costBody');body.innerHTML='';products.forEach((p,i)=>{const tr=document.createElement('tr');const vals=[p.sku,p.name];vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});const cost=document.createElement('td');const inp=document.createElement('input');inp.type='number';inp.min='0';inp.step='.01';inp.value=p.cost;inp.dataset.i=i;inp.addEventListener('change',()=>{p.cost=Math.max(0,nval(inp.value));savedCosts[p.sku]=p.cost;try{localStorage.setItem('mpa_costs',JSON.stringify(savedCosts))}catch(e){}});cost.appendChild(inp);tr.appendChild(cost);[p.delivered,p.rto,p.returns].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)})}
+function applyCostWorkbook(file){
+ const reader=new FileReader();
+ reader.onload=ev=>{
+  try{
+   const wb=XLSX.read(ev.target.result,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]];
+   const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true});
+   if(!rows.length)throw Error('Cost file khaali hai.');
+   let header=-1,skuCol=-1,costCol=-1;
+   const skuNames=['supplier sku','sku','product sku','seller sku','product code','item sku'];
+   const costNames=['cost','cost price','purchase cost','unit cost','product cost','buying price','purchase price'];
+   for(let i=0;i<Math.min(rows.length,15);i++){
+    const r=rows[i].map(norm);const sc=r.findIndex(x=>skuNames.includes(x));const cc=r.findIndex(x=>costNames.includes(x));
+    if(sc>=0&&cc>=0){header=i;skuCol=sc;costCol=cc;break}
+   }
+   if(header<0)throw Error('Excel me SKU aur Cost/Cost Price naam ke columns hone chahiye.');
+   const costMap=new Map();
+   rows.slice(header+1).forEach(r=>{const sku=String(r[skuCol]??'').trim();const cost=nval(r[costCol]);if(sku&&r[costCol]!==null&&r[costCol]!==''&&cost>=0)costMap.set(sku,cost)});
+   let matched=0;
+   products.forEach(p=>{if(costMap.has(p.sku)){p.cost=costMap.get(p.sku);savedCosts[p.sku]=p.cost;matched++}});
+   try{localStorage.setItem('mpa_costs',JSON.stringify(savedCosts))}catch(e){};renderCostTable();
+   $('costUploadStatus').textContent=`${matched} SKU cost matched and updated. ${products.length-matched} SKU not found in cost file.`;
+   calculate();
+  }catch(err){$('costUploadStatus').textContent='Cost file error: '+err.message}
+ };
+ reader.onerror=()=>{$('costUploadStatus').textContent='File read nahi ho payi.'};
+ reader.readAsArrayBuffer(file);
+}
+$('costFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)applyCostWorkbook(f)});
+$('manualCostBtn').addEventListener('click',()=>{const first=$('costBody').querySelector('input');if(first){first.focus();$('costUploadStatus').textContent='Neeche table ke Cost / Unit column me manually cost enter karein.'}});
+function calculate(){
+ if(!products.length)return;const shipping=nval($('shippingCost').value),rto=nval($('rtoCost').value),pack=nval($('packing').value),fixed=nval($('fixed').value),ads=accounts.reduce((s,a)=>s+a.ads,0),method=$('adsMethod').value;
+ const delivered=products.reduce((s,p)=>s+p.delivered,0),settle=products.reduce((s,p)=>s+p.settlement,0);
+ let weights=products.map(p=>method==='units'?p.delivered:method==='settlement'?Math.max(0,p.settlement):1),wtotal=weights.reduce((a,b)=>a+b,0)||1;
+ products.forEach((p,i)=>{p.productCost=p.delivered*p.cost;p.otherCost=p.delivered*shipping+p.rto*rto+p.delivered*pack+fixed*(i===0?1:0);p.ads=ads*weights[i]/wtotal;p.profit=p.settlement-p.productCost-p.otherCost-p.ads;p.margin=p.settlement?100*p.profit/p.settlement:0});
+ const totalCost=products.reduce((s,p)=>s+p.productCost+p.otherCost,0),profit=settle-totalCost-ads;
+ $('mSettlement').textContent=money(settle);$('mCost').textContent=money(totalCost);$('mAds').textContent=money(ads);$('mProfit').textContent=money(profit);$('mProfit').className=profit>=0?'good':'bad';
+ $('sideProfit').textContent=money(profit);$('sidePer').textContent=money(delivered?profit/delivered:0);$('sideRto').textContent=money(rto);$('sideReturn').textContent='₹0 (not deducted)';
+ let list=[...products];const sort=$('sortBy').value;list.sort((a,b)=>sort==='high'?b.profit-a.profit:sort==='qty'?b.delivered-a.delivered:sort==='name'?a.name.localeCompare(b.name):a.profit-b.profit);
+ $('reportBody').innerHTML='';list.forEach(p=>{const tr=document.createElement('tr');[p.sku+' — '+p.name,p.delivered,p.rto,p.returns,money(p.settlement),money(p.productCost),money(p.otherCost),money(p.ads),money(p.profit),p.margin.toFixed(1)+'%'].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===8)td.className=p.profit>=0?'good':'bad';tr.appendChild(td)});$('reportBody').appendChild(tr)});
+ $('accountBody').innerHTML='';accounts.forEach(a=>{const s=a.products.reduce((x,p)=>x+p.settlement,0),q=a.products.reduce((x,p)=>x+p.delivered,0);const tr=document.createElement('tr');[a.name,a.products.length,q,money(s),money(a.ads)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('accountBody').appendChild(tr)});
+ $('calcNote').textContent=`Delivered units: ${delivered}. Shipping ₹${shipping}/delivered unit and RTO ₹${rto}/RTO unit deducted. Customer return cost is not deducted. Ads ₹${ads.toFixed(2)} allocated by ${$('adsMethod').selectedOptions[0].text}. Fixed cost applied once to combined report. RTO/return operating costs are based on entered business settings.`;
+ try{drawCharts(list)}catch(chartError){$('calcNote').textContent+=' Charts unavailable in this browser; table report is still ready.';}try{localStorage.setItem('mpa_settings',JSON.stringify({shipping,rto,pack,fixed,low:$('lowMargin').value,target:$('target').value,method,sort}))}catch(storageError){}
+}
+function drawCharts(list){
+ Object.values(charts).forEach(c=>c.destroy());charts={};
+ charts.profit=new Chart($('profitChart'),{type:'bar',data:{labels:list.map(p=>p.sku),datasets:[{label:'Net Profit ₹',data:list.map(p=>Number(p.profit.toFixed(2))),backgroundColor:list.map(p=>p.profit>=0?'#8c38e8':'#e94a85'),borderRadius:7}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{maxRotation:45,minRotation:0}},y:{beginAtZero:true}}}});
+ const statuses=['Delivered','RTO','Customer Return'];const values=[products.reduce((s,p)=>s+p.delivered,0),products.reduce((s,p)=>s+p.rto,0),products.reduce((s,p)=>s+p.returns,0)];
+ charts.status=new Chart($('statusChart'),{type:'doughnut',data:{labels:statuses,datasets:[{data:values,backgroundColor:['#0ba876','#f1a23a','#e94a85'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+}
+$('files').addEventListener('change',e=>{if(e.target.files.length)loadFiles([...e.target.files])});
+const upload=$('upload');['dragenter','dragover'].forEach(ev=>upload.addEventListener(ev,e=>{e.preventDefault();upload.style.outline='3px solid #a83ce8'}));['dragleave','drop'].forEach(ev=>upload.addEventListener(ev,e=>{e.preventDefault();upload.style.outline='none'}));upload.addEventListener('drop',e=>{if(e.dataTransfer.files.length)loadFiles([...e.dataTransfer.files])});
+$('recalc').onclick=calculate;$('sortBy').onchange=calculate;$('adsMethod').onchange=calculate;
+['shippingCost','rtoCost','packing','fixed','lowMargin','target'].forEach(id=>$(id).addEventListener('change',calculate));
+$('pdfBtn').onclick=()=>window.print();
+$('excelBtn').onclick=()=>{if(typeof XLSX==='undefined'){alert('Excel export library load nahi hui. Internet on karke Chrome me page kholein.');return}if(!products.length){alert('Pehle payment file upload karein.');return}const rows=products.map(p=>({'SKU':p.sku,'Product Name':p.name,'Delivered':p.delivered,'RTO':p.rto,'Customer Return':p.returns,'Settlement':p.settlement,'Cost/Unit':p.cost,'Product Cost':p.productCost,'Other Cost':p.otherCost,'Ads Allocated':p.ads,'Net Profit':p.profit,'Margin %':p.margin}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'SKU Profit');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(accounts.map(a=>({File:a.name,SKUs:a.products.length,Delivered:a.delivered,Ads:a.ads}))), 'Accounts');XLSX.writeFile(wb,'Meesho_Profit_Audit_Report.xlsx')};
+$('resetBtn').onclick=()=>{if(confirm('Current report clear karna hai? Saved product costs will remain.')){accounts=[];products=[];$('results').style.display='none';$('fileList').textContent='No files selected yet';$('loadStatus').textContent='';$('sideFiles').textContent='Not loaded';$('sideAccounts').textContent='0';$('sideSkus').textContent='0';$('sideProfit').textContent='₹0';$('sidePer').textContent='₹0';$('files').value=''}};
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');const dark=document.body.classList.contains('dark');document.body.style.filter=dark?'invert(.88) hue-rotate(210deg)':'none';$('themeBtn').textContent=dark?'🌙 Theme':'☀ Theme'};
+function go(id){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}function help(){alert('1) Payment Excel file(s) upload karein. 2) Product Cost Master me har SKU ki cost daalein. 3) Recalculate Profit dabayein. 4) Excel ya PDF export karein.')}
+try{const s=JSON.parse(localStorage.getItem('mpa_settings')||'{}');if(s.shipping!==undefined)$('shippingCost').value=s.shipping;if(s.rto!==undefined)$('rtoCost').value=s.rto;if(s.ret!==undefined)$('returnCost').value=s.ret;if(s.pack!==undefined)$('packing').value=s.pack;if(s.fixed!==undefined)$('fixed').value=s.fixed;if(s.low!==undefined)$('lowMargin').value=s.low;if(s.target!==undefined)$('target').value=s.target;if(s.method)$('adsMethod').value=s.method;if(s.sort)$('sortBy').value=s.sort}catch(e){}
+
+// Explicit global functions keep inline navigation working on mobile browsers.
+window.go = go;
+window.help = help;
+
+// Surface unexpected script errors instead of leaving the interface silently inactive.
+window.addEventListener('error', function (event) {
+  const status = document.getElementById('loadStatus');
+  if (status) status.textContent = 'App error: ' + (event.message || 'Please reload the page in Chrome.');
+});
+window.addEventListener('unhandledrejection', function (event) {
+  const status = document.getElementById('loadStatus');
+  if (status) status.textContent = 'File processing error: ' + (event.reason?.message || 'Please check the file format.');
+});
+
+// Mobile-friendly file picker fallback: tap the visible label area to open the picker.
+['files', 'costFile'].forEach(function(id) {
+  const input = document.getElementById(id);
+  if (!input) return;
+  input.addEventListener('change', function() {
+    if (input.files && input.files.length) {
+      const label = input.closest('.filepick');
+      if (label) label.setAttribute('aria-live', 'polite');
+    }
+  });
+});
+
+</script></body></html>
